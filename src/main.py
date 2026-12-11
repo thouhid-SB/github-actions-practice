@@ -8,7 +8,7 @@ def ingest_customers():
         reader = csv.DictReader(file)
         customers = list(reader)
 
-    print("Ingestion completed!")
+    print(undefined_variable)
     print(f"Total records: {len(customers)}")
 
     missing_values = sum(
