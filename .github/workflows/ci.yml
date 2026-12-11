@@ -21,5 +21,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Run linting
+        run: python -m ruff check .
+
+      - name: Check formatting
+        run: python -m ruff format --check .
+
       - name: Run automated tests
         run: pytest

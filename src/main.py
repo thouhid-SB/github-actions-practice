@@ -1,5 +1,6 @@
 import csv
 
+
 def ingest_customers():
 
     file_path = "data/customers.csv"
@@ -12,9 +13,7 @@ def ingest_customers():
     print(f"Total records: {len(customers)}")
 
     missing_values = sum(
-        1
-        for customer in customers
-        if any(value == "" for value in customer.values())
+        1 for customer in customers if any(value == "" for value in customer.values())
     )
 
     print(f"Records with missing values: {missing_values}")
