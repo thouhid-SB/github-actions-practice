@@ -31,6 +31,7 @@ def test_no_missing_values():
 
     assert count_missing_values(customers) == 0
 
+
 def test_missing_file():
     with pytest.raises(FileNotFoundError):
         load_customers("data/nonexistent.csv")
