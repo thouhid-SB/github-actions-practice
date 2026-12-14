@@ -1,4 +1,5 @@
 import csv
+
 # this is import section
 
 def load_customers(file_path):
