@@ -10,7 +10,6 @@ on:
       - main
 
 jobs:
-
   code-quality:
     runs-on: ubuntu-latest
 
@@ -22,12 +21,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Display project name
-        run: echo "Project: $PROJECT_NAME"
+        run: |
+          echo "Project: $PROJECT_NAME"
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -37,7 +37,6 @@ jobs:
 
       - name: Check formatting
         run: python -m ruff format --check .
-
 
   testing:
     needs: code-quality
@@ -50,14 +49,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
       - name: Install dependencies
         run: pip install -r requirements.txt
 
       - name: Run automated tests
         run: python -m pytest -v
-
 
   summary:
     needs: testing
