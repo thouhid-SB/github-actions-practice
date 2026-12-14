@@ -13,9 +13,16 @@ jobs:
   code-quality:
     runs-on: ubuntu-latest
 
+    env:
+      PROJECT_NAME: github-actions-practice
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Display project name
+        run: |
+          echo "Project: $PROJECT_NAME"
 
       - name: Set up Python
         uses: actions/setup-python@v5
