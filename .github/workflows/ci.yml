@@ -28,6 +28,7 @@ jobs:
         run: python -m ruff format --check .
 
   testing:
+    needs: code-quality
     runs-on: ubuntu-latest
 
     steps:
