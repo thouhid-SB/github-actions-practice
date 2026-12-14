@@ -45,3 +45,12 @@ jobs:
 
       - name: Run automated tests
         run: python -m pytest -v
+
+  summary:
+    needs: testing
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pipeline summary
+        run: echo "CI pipeline finished"
